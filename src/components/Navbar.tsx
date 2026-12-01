@@ -1,5 +1,6 @@
 import React from 'react';
 import { Home, Sparkles, Sliders, Layers, CreditCard, Menu, X } from 'lucide-react';
+import userImage1 from '../assets/user-image-4d1a94da158444c495870dc09fb76d8d-1';
 
 interface NavbarProps {
   currentTab: string;
@@ -31,8 +32,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, onNavigate, activePe
           aria-label="رفتن به صفحه اصلی آرک‌فلو"
           className="flex items-center gap-3 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#D4A373] rounded-xl p-1"
         >
-          <div className="w-11 h-11 rounded-xl bg-[#2C3E35] flex items-center justify-center text-[#F4EDE2] shadow-md">
-            <Sparkles className="w-6 h-6 text-[#D4A373]" />
+          <div className="w-11 h-11 rounded-xl bg-[#2C3E35] flex items-center justify-center text-[#F4EDE2] shadow-md overflow-hidden p-1">
+            <img src={userImage1} alt="لوگوی آرک‌فلو" className="w-full h-full object-contain" />
           </div>
           <div>
             <div className="flex items-center gap-2">
@@ -44,7 +45,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, onNavigate, activePe
         </div>
 
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-1 bg-[#2C3E35]/5 p-1.5 rounded-2xl border border-[#2C3E35]/10">
+        <nav className="hidden md:flex items-center gap-1 bg-[#2C3E35]/5 p-1.5 rounded-2xl border border-[#2C3E35]/10">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = currentTab === item.id;
@@ -65,97 +66,75 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, onNavigate, activePe
           })}
         </nav>
 
-        {/* Persona Switcher & CTA */}
-        <div className="hidden md:flex items-center gap-3">
-          <div className="flex items-center bg-white/80 border border-[#D4A373]/30 rounded-xl p-1 shadow-sm">
-            <span className="text-xs ps-2 text-[#2C3E35]/70 font-medium">پرسونا:</span>
-            <select
-              value={activePersona}
-              onChange={(e) => onSelectPersona?.(e.target.value)}
-              aria-label="انتخاب پرسونا"
-              className="bg-transparent text-xs font-semibold text-[#2C3E35] focus:outline-none cursor-pointer py-1 px-1"
-            >
-              <option value="sara">👩‍🦰 سارا (صاحب‌خانه)</option>
-              <option value="arash">👨‍🎨 آرش (طراح مستقل)</option>
-              <option value="kamran">👷‍♂️ کامران (سازنده مسکن)</option>
-            </select>
+        {/* Right Actions */}
+        <div className="hidden lg:flex items-center gap-3">
+          <div className="text-start">
+            <span className="block text-[10px] text-[#2C3E35]/65">کاربر فعلی</span>
+            <span className="text-xs font-bold text-[#2C3E35]">
+              {activePersona === 'family' ? 'خانواده احمدی (۴ نفره)' : activePersona === 'architect' ? 'مهندس سارا آرکی‌تکت' : 'مدیر پروژه'}
+            </span>
           </div>
-
           <button
             onClick={() => onNavigate?.('dashboard')}
-            className="bg-[#D4A373] hover:bg-[#c29163] text-[#2C3E35] font-bold px-5 py-2.5 rounded-xl shadow-md transition-all flex items-center gap-2 text-sm"
+            className="px-4 py-2.5 rounded-xl bg-[#D4A373] text-[#2C3E35] font-bold text-sm shadow-md hover:bg-[#D4A373]/90 transition-all transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-[#2C3E35]"
           >
-            <span>شروع رندر ۱۲ دقیقه‌ای</span>
-            <Sparkles className="w-4 h-4" />
+            شروع رندر هوشمند
           </button>
         </div>
 
-        {/* Mobile menu button */}
-        <div className="flex lg:hidden items-center gap-2">
+        {/* Mobile Menu Button */}
+        <div className="md:hidden flex items-center">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="منوی ناوبری موبایل"
-            className="p-2 rounded-xl bg-[#2C3E35]/10 text-[#2C3E35] hover:bg-[#2C3E35]/25"
+            className="p-2.5 rounded-xl bg-[#2C3E35]/10 text-[#2C3E35] focus:outline-none focus:ring-2 focus:ring-[#D4A373]"
+            aria-label="منوی ناوبری"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Dropdown */}
       {mobileMenuOpen && (
-        <div className="lg:hidden absolute top-20 start-0 end-0 bg-[#F4EDE2] border-b border-[#D4A373]/40 shadow-xl p-5 space-y-3 z-50 animate-fadeIn">
-          <div className="flex items-center justify-between pb-3 border-b border-[#2C3E35]/10">
-            <span className="text-xs font-medium text-[#2C3E35]/70">تغییر پرسونا:</span>
-            <select
-              value={activePersona}
-              onChange={(e) => {
-                onSelectPersona?.(e.target.value);
+        <div className="md:hidden bg-[#F4EDE2] border-b border-[#D4A373]/30 px-4 pt-2 pb-6 space-y-2 shadow-xl animate-in slide-in-from-top duration-200">
+          <div className="py-2 border-b border-[#2C3E35]/10 mb-2 flex items-center justify-between text-xs text-[#2C3E35]/80">
+            <span>پروفایل فعال:</span>
+            <span className="font-bold text-[#2C3E35]">
+              {activePersona === 'family' ? 'خانواده احمدی' : 'معمار پروژه'}
+            </span>
+          </div>
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const isActive = currentTab === item.id;
+            return (
+              <button
+                key={item.id}
+                onClick={() => {
+                  onNavigate?.(item.id);
+                  setMobileMenuOpen(false);
+                }}
+                className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all ${
+                  isActive
+                    ? 'bg-[#2C3E35] text-[#F4EDE2]'
+                    : 'text-[#2C3E35] hover:bg-[#2C3E35]/10'
+                }`}
+              >
+                <Icon className={`w-5 h-5 ${isActive ? 'text-[#D4A373]' : 'text-[#2C3E35]/70'}`} />
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
+          <div className="pt-2">
+            <button
+              onClick={() => {
+                onNavigate?.('dashboard');
                 setMobileMenuOpen(false);
               }}
-              aria-label="انتخاب پرسونا"
-              className="bg-white text-xs font-semibold text-[#2C3E35] border border-[#D4A373]/40 rounded-lg py-1.5 px-2"
+              className="w-full py-3 rounded-xl bg-[#D4A373] text-[#2C3E35] font-bold text-center shadow-md"
             >
-              <option value="sara">👩‍🦰 سارا (صاحب‌خانه)</option>
-              <option value="arash">👨‍🎨 آرش (طراح مستقل)</option>
-              <option value="kamran">👷‍♂️ کامران (سازنده مسکن)</option>
-            </select>
+              شروع رندر هوشمند
+            </button>
           </div>
-
-          <div className="space-y-1">
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              const isActive = currentTab === item.id;
-              return (
-                <button
-                  key={item.id}
-                  onClick={() => {
-                    onNavigate?.(item.id);
-                    setMobileMenuOpen(false);
-                  }}
-                  className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all ${
-                    isActive
-                      ? 'bg-[#2C3E35] text-[#F4EDE2]'
-                      : 'text-[#2C3E35] hover:bg-[#2C3E35]/10'
-                  }`}
-                >
-                  <Icon className="w-5 h-5" />
-                  <span>{item.label}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          <button
-            onClick={() => {
-              onNavigate?.('dashboard');
-              setMobileMenuOpen(false);
-            }}
-            className="w-full bg-[#D4A373] text-[#2C3E35] font-bold py-3 rounded-xl shadow text-center flex items-center justify-center gap-2"
-          >
-            <span>ورود به داشبورد رندر</span>
-            <Sparkles className="w-4 h-4" />
-          </button>
         </div>
       )}
     </header>
