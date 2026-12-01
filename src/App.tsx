@@ -11,6 +11,7 @@ import { FamilyPulseData, ProjectData } from './types';
 
 export function App() {
   const [route, setRoute] = useState<string>('landing');
+  const [activePersona, setActivePersona] = useState<string>('sara');
   const [familyPulse, setFamilyPulse] = useState<FamilyPulseData>(INITIAL_FAMILY_PULSE);
   const [projects, setProjects] = useState<ProjectData[]>(INITIAL_PROJECTS);
   const [currentProject, setCurrentProject] = useState<ProjectData>(INITIAL_PROJECTS[0]);
@@ -74,7 +75,7 @@ export function App() {
       )}
 
       {/* Global Navbar */}
-      <Navbar currentRoute={route} onNavigate={navigateTo} />
+      <Navbar currentTab={route} onNavigate={navigateTo} activePersona={activePersona} onSelectPersona={setActivePersona} />
 
       {/* Main View Area */}
       <main className="flex-1">

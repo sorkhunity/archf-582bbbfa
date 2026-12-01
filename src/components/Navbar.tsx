@@ -1,5 +1,5 @@
 import React from 'react';
-import { Home, Sparkles, Sliders, Layers, CreditCard, User, Menu, X, ShieldCheck } from 'lucide-react';
+import { Home, Sparkles, Sliders, Layers, CreditCard, Menu, X } from 'lucide-react';
 
 interface NavbarProps {
   currentTab: string;
@@ -23,7 +23,14 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, onNavigate, activePe
     <header className="sticky top-0 z-50 bg-[#F4EDE2]/90 backdrop-blur-md border-b border-[#D4A373]/30 transition-all">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         {/* Logo & Brand */}
-        <div className="flex items-center gap-3 cursor-pointer" onClick={() => onNavigate?.('landing')}>
+        <div 
+          role="button" 
+          tabIndex={0} 
+          onClick={() => onNavigate?.('landing')} 
+          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onNavigate?.('landing'); } }}
+          aria-label="رفتن به صفحه اصلی آرک‌فلو"
+          className="flex items-center gap-3 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#D4A373] rounded-xl p-1"
+        >
           <div className="w-11 h-11 rounded-xl bg-[#2C3E35] flex items-center justify-center text-[#F4EDE2] shadow-md">
             <Sparkles className="w-6 h-6 text-[#D4A373]" />
           </div>
@@ -61,7 +68,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, onNavigate, activePe
         {/* Persona Switcher & CTA */}
         <div className="hidden md:flex items-center gap-3">
           <div className="flex items-center bg-white/80 border border-[#D4A373]/30 rounded-xl p-1 shadow-sm">
-            <span className="text-xs px-2 text-[#2C3E35]/70 font-medium">پرسونا:</span>
+            <span className="text-xs ps-2 text-[#2C3E35]/70 font-medium">پرسونا:</span>
             <select
               value={activePersona}
               onChange={(e) => onSelectPersona?.(e.target.value)}
@@ -88,7 +95,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, onNavigate, activePe
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="منوی ناوبری موبایل"
-            className="p-2 rounded-xl bg-[#2C3E35]/10 text-[#2C3E35] hover:bg-[#2C3E35]/20"
+            className="p-2 rounded-xl bg-[#2C3E35]/10 text-[#2C3E35] hover:bg-[#2C3E35]/25"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -97,7 +104,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, onNavigate, activePe
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden absolute top-20 right-0 left-0 bg-[#F4EDE2] border-b border-[#D4A373]/40 shadow-xl p-5 space-y-3 z-50 animate-fadeIn">
+        <div className="lg:hidden absolute top-20 start-0 end-0 bg-[#F4EDE2] border-b border-[#D4A373]/40 shadow-xl p-5 space-y-3 z-50 animate-fadeIn">
           <div className="flex items-center justify-between pb-3 border-b border-[#2C3E35]/10">
             <span className="text-xs font-medium text-[#2C3E35]/70">تغییر پرسونا:</span>
             <select
