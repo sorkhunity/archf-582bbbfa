@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { Upload, FileText, Image as ImageIcon, CheckCircle2, ArrowLeft, Building2, Home } from 'lucide-react';
 import { ProjectData, UserPersonaType } from '../types';
 
@@ -17,6 +17,24 @@ export const ProjectOnboarding: React.FC<ProjectOnboardingProps> = ({ onProjectC
   const [spacePhoto, setSpacePhoto] = useState<string>('/__l5e/assets-v1/1976ccb6-1d2e-4dd1-8031-88f332e16f8a/prototype-finance.jpg');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
+
+  const floorPlanInputRef = useRef<HTMLInputElement>(null);
+  const spacePhotoInputRef = useRef<HTMLInputElement>(null);
+
+  const handleFloorPlanChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      setFloorPlanFile(file.name);
+    }
+  };
+
+  const handleSpacePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const url = URL.createObjectURL(file);
+      setSpacePhoto(url);
+    }
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -158,6 +176,13 @@ export const ProjectOnboarding: React.FC<ProjectOnboardingProps> = ({ onProjectC
 
             {/* File Upload zone */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-[#D4A373]/20">
+              <input
+                type="file"
+                ref={floorPlanInputRef}
+                onChange={handleFloorPlanChange}
+                accept=".dwg,.pdf,.png,.jpg,.jpeg"
+                className="hidden"
+              />
               <div className="border-2 border-dashed border-[#D4A373]/50 rounded-2xl p-6 text-center space-y-3 bg-[#F4EDE2]/20 hover:bg-[#F4EDE2]/40 transition-colors">
                 <div className="w-12 h-12 rounded-xl bg-[#2C3E35] text-[#D4A373] flex items-center justify-center mx-auto">
                   <FileText className="w-6 h-6" />
@@ -168,24 +193,37 @@ export const ProjectOnboarding: React.FC<ProjectOnboardingProps> = ({ onProjectC
                 </div>
                 <button
                   type="button"
-                  onClick={() => setFloorPlanFile('architectural_dwg_final.dwg')}
+                  onClick={() => floorPlanInputRef.current?.click()}
                   className="px-4 py-2 bg-[#2C3E35] text-[#F4EDE2] text-xs font-bold rounded-xl hover:bg-[#D4A373] hover:text-[#2C3E35] transition-colors"
                 >
                   تغییر فایل پلان
                 </button>
               </div>
 
+              <input
+                type="file"
+                ref={spacePhotoInputRef}
+                onChange={handleSpacePhotoChange}
+                accept="image/*"
+                className="hidden"
+              />
               <div className="border-2 border-dashed border-[#D4A373]/50 rounded-2xl p-6 text-center space-y-3 bg-[#F4EDE2]/20 hover:bg-[#F4EDE2]/40 transition-colors">
-                <div className="w-12 h-12 rounded-xl bg-[#2C3E35] text-[#D4A373] flex items-center justify-center mx-auto">
-                  <ImageIcon className="w-6 h-6" />
+                <div className="w-12 h-12 rounded-xl bg-[#2C3E35] text-[#D4A373] flex items-center justify-center mx-auto overflow-hidden">
+                  {spacePhoto ? (
+                    <img src={spacePhoto} alt="Space preview" className="w-full h-full object-cover" />
+                  ) : (
+                    <ImageIcon className="w-6 h-6" />
+                  )}
                 </div>
                 <div>
                   <h4 className="font-bold text-[#2C3E35] text-sm">آپلود عکس فضای فعلی (اختیاری)</h4>
-                  <p className="text-xs text-[#2C3E35]/60 mt-1">آماده برای هوش مصنوعی بازسازی آرک‌فلو</p>
+                  <p className="text-xs text-[#2C3E35]/60 mt-1">
+                    {spacePhoto ? 'عکس فضای شما بارگذاری شد' : 'آماده برای هوش مصنوعی بازسازی آرک‌فلو'}
+                  </p>
                 </div>
                 <button
                   type="button"
-                  onClick={() => setSpacePhoto('/__l5e/assets-v1/99b3bd2c-5232-42e4-9bee-e40f1a11d992/prototype-real-estate.jpg')}
+                  onClick={() => spacePhotoInputRef.current?.click()}
                   className="px-4 py-2 bg-[#2C3E35] text-[#F4EDE2] text-xs font-bold rounded-xl hover:bg-[#D4A373] hover:text-[#2C3E35] transition-colors"
                 >
                   بارگذاری عکس فضا
