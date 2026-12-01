@@ -243,9 +243,18 @@ export const ComparisonDashboard: React.FC<ComparisonDashboardProps> = ({ curren
                     <span>تولید رندر جدید با AI</span>
                   </button>
                   <button
-                    onClick={() => showToast?.('رندر ۳بعدی با کیفیت 4K دانلود شد.')}
+                    onClick={() => {
+                      // Trigger real download to device local storage / browser download
+                      const link = document.createElement('a');
+                      link.href = currentStyle.image;
+                      link.download = `archflow-render-${currentStyle.id}.jpg`;
+                      document.body.appendChild(link);
+                      link.click();
+                      document.body.removeChild(link);
+                      showToast?.('رندر با کیفیت بالا در حافظه دستگاه شما دانلود شد.');
+                    }}
                     className="p-2 bg-[#F4EDE2] text-[#2C3E35] rounded-xl hover:bg-[#D4A373] transition-colors"
-                    title="دانلود رندر"
+                    title="دانلود رندر در حافظه دستگاه"
                   >
                     <Download className="w-4 h-4" />
                   </button>
